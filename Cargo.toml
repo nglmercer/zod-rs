@@ -1,11 +1,12 @@
 [package]
-name = "napi_template"
-version = "1.0.0"
+name = "zod_arrow"
+version = "0.1.0"
 edition = "2021"
+description = "Zod-like validation with Apache Arrow for high-performance dynamic schema validation"
 
 [lib]
 crate-type = ["cdylib"]
-name = "napi_template"
+name = "zod_arrow"
 
 [package.metadata.napi]
 targets = [
@@ -18,10 +19,16 @@ targets = [
 ]
 
 [dependencies]
-napi = { version = "3.8.2", features = ["napi9", "async"] }
+napi = { version = "3.8.2", features = ["napi9", "async", "serde-json"] }
 napi-derive = "3.5.1"
 chrono = "0.4"
 tokio = { version = "1", features = ["full"] }
+arrow = { version = "54", features = ["ipc", "ipc_compression", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+regex-lite = "0.1"
+parking_lot = "0.12"
 
 [build-dependencies]
 napi-build = "2.3.1"

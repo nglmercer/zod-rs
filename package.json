@@ -1,65 +1,55 @@
 {
-  "name": "napi-template-bun",
-  "version": "1.0.0",
-  "description": "Template for NAPI (Node-API) native addons with Bun runtime",
+  "name": "zod-arrow",
+  "version": "0.1.0",
+  "description": "Zod-like validation with Apache Arrow for high-performance dynamic schema validation",
   "keywords": [
+    "zod",
+    "validation",
+    "arrow",
+    "apache-arrow",
     "napi",
-    "node-addon",
-    "native",
     "rust",
-    "bun",
-    "template",
-    "starter"
+    "schema"
   ],
-  "homepage": "https://github.com/your-username/your-repo#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/your-username/your-repo.git"
-  },
-  "bugs": {
-    "url": "https://github.com/your-username/your-repo/issues"
-  },
   "license": "MIT",
-  "author": {
-    "name": "Your Name",
-    "email": "your.email@example.com"
-  },
   "engines": {
     "node": ">=18.0.0",
     "bun": ">=1.0.0"
   },
   "type": "module",
-  "main": "index.js",
-  "types": "index.d.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "files": [
-    "index.js",
-    "index.d.ts",
+    "dist/",
     "*.node",
-    "README.md",
-    "LICENSE"
+    "README.md"
   ],
   "scripts": {
-    "build": "napi build --platform --release",
-    "build:debug": "napi build --platform",
+    "build": "napi build --platform --release && bun run build:wrap",
+    "build:debug": "napi build --platform && bun run build:wrap",
+    "build:wrap": "bun build src/index.ts --outdir=dist --format=esm && bun build src/index.ts --outdir=dist --format=cjs --outfile=dist/index.cjs",
     "clean": "napi clean && cargo clean",
     "test": "bun test",
     "dev": "bun run --watch examples/dev.ts",
     "type-check": "tsc --noEmit",
-    "format": "bun run --filter ./examples --filter ./scripts format",
-    "lint": "rustup run stable cargo clippy -- -D warnings",
-    "download-assets": "bun run scripts/download-release-assets.ts",
-    "download-assets:help": "bun run scripts/download-release-assets.ts -- --help"
+    "bench": "bun run benchmarks/compare.ts",
+    "lint": "rustup run stable cargo clippy -- -D warnings"
   },
   "devDependencies": {
     "@napi-rs/cli": "^3.5.1",
     "@types/bun": "^1.1.12",
-    "typescript": "^5.6.2"
-  },
-  "peerDependencies": {
-    "bun": ">=1.0.0"
+    "typescript": "^5.6.2",
+    "zod": "^4.4.3"
   },
   "napi": {
-    "binaryName": "template",
+    "binaryName": "zod-arrow",
     "targets": [
       "x86_64-pc-windows-msvc",
       "i686-pc-windows-msvc",
@@ -68,8 +58,5 @@
       "x86_64-unknown-linux-gnu",
       "aarch64-unknown-linux-gnu"
     ]
-  },
-  "dependencies": {
-    "commander": "^14.0.3"
   }
 }
